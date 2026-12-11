@@ -1,6 +1,6 @@
 owner: strategisadv
 repo: client-monitoring
-sites: [{name: Strategis IS, url: https://www.strategis.is}, {name: Strategis ADV, url: https://www.strategisadv.com}, {name: My Financial Resources, url: https://myfinancialresources.org/}, {name: TLCCU, url: https://tlccu.org/}, {name: ABE FCU, url: https://www.abefcu.org/}, {name: Luso-American, url: https://www.luso-american.com/}, {name: American Spirit, url: https://www.americanspirit.org/}]
+sites: [{name: Strategis IS, url: https://www.strategis.is}, {name: Strategis ADV, url: https://www.strategisadv.com}, {name: My Financial Resources, url: https://myfinancialresources.org/}, {name: TLCCU, url: https://tlccu.org/}, {name: ABE FCU, url: https://www.abefcu.org/}, {name: Luso-American, url: https://www.luso-american.com/}, {name: American Spirit, url: https://www.americanspirit.org/}, {name: Millyard Bank, url: https://millyardbank.com/}, {name: Mechanics Cooperative Bank, url: https://mechanics.bank/}, {name: FRB Federal Credit Union, url: https://frbfcu.org/}, {name: Wrentham Cooperative Bank, url: https://wrenthamcoop.com/}, {name: Power Credit Union, url: https://www.powercu.org/}, {name: Adirondack FCU, url: https://adkcreditunion.com/}, {name: BCM Federal Credit Union, url: https://www.bcmfcu.com/}]
 status-website:
   baseUrl: /client-monitoring
   name: Client Monitoring
