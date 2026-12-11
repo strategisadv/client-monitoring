@@ -1,0 +1,60 @@
+/*
+  Strategis theme for the Upptime status page
+  Put this file in your Upptime repo at: assets/my-custom-theme.css
+  Colors match the Strategis website: light grey, near-black and lime.
+*/
+
+:root {
+  /* Page */
+  --body-background-color: #f2f3f4;
+  --body-text-color: #1c1c19;
+
+  /* Cards and top navigation */
+  --card-background-color: #ffffff;
+  --card-border-color: #e6e7e3;
+  --nav-background-color: #e4e6e8;
+  --nav-border-bottom-color: #d9dbde;
+  --nav-current-border-bottom-color: #c5d92d;
+
+  /* Left border on each site card */
+  --up-border-left-color: #a8bb1c;
+  --degraded-border-left-color: #e0a526;
+  --down-border-left-color: #d64545;
+  --down-background-color: #fbe9e9;
+
+  /* Small status tags (Up / Down / Degraded) */
+  --tag-color: #1c1c19;
+  --tag-up-background-color: #c5d92d;
+  --tag-degraded-background-color: #e0a526;
+  --tag-down-background-color: #d64545;
+
+  /* Highlight when a value changes */
+  --change-background-color: #eef4c4;
+
+  /* Buttons */
+  --error-button-border-color: #1c1c19;
+  --error-button-background-color: #e4e6e8;
+  --error-button-color: #1c1c19;
+  --submit-button-border-color: #c5d92d;
+  --submit-button-background-color: #c5d92d;
+  --submit-button-color: #1c1c19;
+
+  /* Response-time graphs */
+  --graph-opacity: 1;
+  --graph-filter: none;
+}
+
+/* Fonts: clean sans for text, small mono for numbers */
+body {
+  font-family: "Outfit", system-ui, sans-serif;
+  background-image:
+    linear-gradient(#e3e5e7 1px, transparent 1px),
+    linear-gradient(90deg, #e3e5e7 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
