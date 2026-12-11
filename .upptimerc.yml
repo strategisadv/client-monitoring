@@ -9,3 +9,5 @@ status-website:
   links:
     - rel: stylesheet
       href: https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap
+  scripts:
+    - src: https://strategisadv.github.io/client-monitoring/strategis-dashboard.js
