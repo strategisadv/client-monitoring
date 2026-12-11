@@ -81,6 +81,9 @@
     ".sd-t tbody tr:last-child>*{border-bottom:none}",
     ".sd-t tbody tr:hover>*{background:#f8f9f3}",
     ".sd-t a{color:#1c1c19;text-decoration:none;font-weight:500}.sd-t a:hover{text-decoration:underline}",
+    ".sd-web{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#f2f3f4;color:#4a4a44}",
+    ".sd-t a.sd-web:hover{background:#c5d92d;color:#1c1c19;text-decoration:none}",
+    ".sd-t a.sd-web:focus-visible{outline:2px solid #1c1c19;outline-offset:2px}",
     ".sd-status{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500}",
     ".sd-bar{display:flex;align-items:center;gap:12px}",
     ".sd-bar b{width:80px;font-family:'DM Mono',monospace;font-weight:500}",
@@ -126,6 +129,7 @@
     if (s.status === "degraded") return "Upptime marked it as degraded: it is responding, but too slowly.";
     return "Average response is " + fmt(ms) + " ms. That is over the 2.5 s limit, so visitors wait longer than they should.";
   }
+  var GLOBE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path></svg>';
   var TRI = '<svg aria-hidden="true" width="12" height="9" viewBox="0 0 12 9"><polygon points="0,0 12,0 6,9" fill="#c5d92d"></polygon></svg>';
 
   function render() {
@@ -157,6 +161,7 @@
       var graph = RAW + "graphs/" + encodeURIComponent(s.slug) + "/" + range.graph;
       return "<tr>" +
         '<th scope="row"><a rel="external" href="' + BASE + "/history/" + esc(s.slug) + '">' + esc(s.name) + "</a></th>" +
+        '<td><a class="sd-web" href="' + esc(s.url) + '" target="_blank" rel="external noopener noreferrer" aria-label="Open the ' + esc(s.name) + ' website" title="' + esc(s.url) + '">' + GLOBE + "</a></td>" +
         "<td>" + statusChip(s.status) + "</td>" +
         '<td class="sd-mono" style="text-align:right">' + esc(s[range.up]) + "</td>" +
         '<td><div class="sd-bar"><b style="color:' + c.text + '">' + fmt(ms) + ' ms</b><div class="sd-track"><div class="sd-fill" style="width:' + pct + "%;background:" + c.fill + '"></div></div></div></td>' +
@@ -200,7 +205,7 @@
             '<span class="sd-tag sd-eyebrow">' + TRI + "Live status</span><h2>Every site, slowest first.</h2></div>" +
             '<div class="sd-legend"><span><span class="sd-dot" style="width:12px;height:12px;background:#a8bb1c"></span>Fast · under 1 s</span><span><span class="sd-dot" style="width:12px;height:12px;background:#e0a526"></span>OK · 1 to 2.5 s</span><span><span class="sd-dot" style="width:12px;height:12px;background:#d64545"></span>Slow · over 2.5 s</span></div></div>' +
             '<div class="sd-scroll"><table class="sd-t"><thead><tr>' +
-              '<th scope="col" class="sd-eyebrow" style="width:28%">Site</th><th scope="col" class="sd-eyebrow" style="width:12%">Status</th><th scope="col" class="sd-eyebrow" style="width:12%;text-align:right">Uptime</th><th scope="col" class="sd-eyebrow" style="width:28%">Avg response</th><th scope="col" class="sd-eyebrow" style="width:20%">Response trend</th>' +
+              '<th scope="col" class="sd-eyebrow" style="width:25%">Site</th><th scope="col" class="sd-eyebrow" style="width:8%">Website</th><th scope="col" class="sd-eyebrow" style="width:11%">Status</th><th scope="col" class="sd-eyebrow" style="width:11%;text-align:right">Uptime</th><th scope="col" class="sd-eyebrow" style="width:26%">Avg response</th><th scope="col" class="sd-eyebrow" style="width:19%">Response trend</th>' +
             "</tr></thead><tbody>" + rows + "</tbody></table></div></section>" +
           '<div class="sd-foot sd-eyebrow"><span>Response bars are scaled to 3.5 s</span><a rel="external" href="https://github.com/' + OWNER + "/" + REPO + '">Data from Upptime</a></div>' +
         "</main></div>";
