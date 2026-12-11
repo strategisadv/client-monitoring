@@ -23,7 +23,7 @@
 
   var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
   if (path !== BASE && path !== "") return;
-  document.title = "Strategis Status";
+  document.title = "Strategis | Web Monitoring";
 
   var RANGES = [
     { id: "day", label: "24h", up: "uptimeDay", time: "timeDay", graph: "response-time-day.png", note: "Last 24 hours" },
@@ -35,6 +35,7 @@
   var range = RANGES[0];
   var data = [];
   var lastChecked = null;
+  var attnOpen = false;
 
   var CSS = [
     "body>*:not(#sd-root){display:none!important}",
@@ -87,6 +88,19 @@
     ".sd-graph{display:block;width:160px;height:36px;object-fit:cover;object-position:right center;border-radius:6px}",
     ".sd-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}",
     ".sd-foot a{color:#5c5d57}",
+    ".sd-attn{position:relative;display:flex}",
+    ".sd-attn>.sd-kpi{flex:1;width:100%;border:none;text-align:left;font:inherit;color:inherit;cursor:pointer}",
+    ".sd-attn>.sd-kpi:focus-visible{outline:3px solid #1c1c19;outline-offset:3px}",
+    ".sd-more{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1c1c19;text-decoration:underline;text-underline-offset:3px}",
+    ".sd-pop{display:none;position:absolute;top:100%;right:0;z-index:20;padding-top:10px;width:min(380px,90vw)}",
+    ".sd-attn:hover .sd-pop,.sd-attn.sd-open .sd-pop{display:block}",
+    ".sd-pop-in{background:#fff;border-radius:20px;padding:20px;box-shadow:0 18px 50px rgba(28,28,25,.18);display:flex;flex-direction:column;gap:14px}",
+    ".sd-pop h3{margin:0;font-size:16px;font-weight:600}",
+    ".sd-pop ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}",
+    ".sd-pop li{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:#f6f7f2}",
+    ".sd-pop li a{color:#1c1c19;font-weight:600;text-decoration:none}.sd-pop li a:hover{text-decoration:underline}",
+    ".sd-why{font-size:14px;color:#3a3b36}",
+    ".sd-meta{font-family:'DM Mono',monospace;font-size:12px;color:#5c5d57}",
     "@media (max-width:640px){.sd-wrap{padding:0 16px}.sd-hero{padding:24px}.sd-hero h1{font-size:34px}.sd-word{font-size:30px}}"
   ].join("\n");
 
@@ -106,11 +120,18 @@
     if (s === "degraded") return '<span class="sd-status" style="background:#fbf0d9;color:#6b4600"><span class="sd-dot" style="background:#e0a526"></span>Degraded</span>';
     return '<span class="sd-status" style="background:#f1f5d2;color:#1c1c19"><span class="sd-dot" style="background:#a8bb1c"></span>Up</span>';
   }
+  function why(s) {
+    var ms = s[range.time] || 0;
+    if (s.status === "down") return "The site is not responding right now.";
+    if (s.status === "degraded") return "Upptime marked it as degraded: it is responding, but too slowly.";
+    return "Average response is " + fmt(ms) + " ms. That is over the 2.5 s limit, so visitors wait longer than they should.";
+  }
   var TRI = '<svg aria-hidden="true" width="12" height="9" viewBox="0 0 12 9"><polygon points="0,0 12,0 6,9" fill="#c5d92d"></polygon></svg>';
 
   function render() {
     var root = document.getElementById("sd-root");
     if (!root) return;
+    if (document.title !== "Strategis | Web Monitoring") document.title = "Strategis | Web Monitoring";
     var sites = data.slice().sort(function (a, b) { return (b[range.time] || 0) - (a[range.time] || 0); });
     var total = sites.length;
     var down = sites.filter(function (s) { return s.status === "down"; });
@@ -160,7 +181,20 @@
             '<div class="sd-kpi"><span class="sd-eyebrow">Sites monitored</span><span class="sd-num">' + total + '</span><span class="sd-note">' + (down.length ? down.length + " not responding" : "All responding") + "</span></div>" +
             '<div class="sd-kpi"><span class="sd-eyebrow">Overall uptime</span><span class="sd-num">' + overall + '</span><span class="sd-note">' + range.note + "</span></div>" +
             '<div class="sd-kpi"><span class="sd-eyebrow">Avg response</span><span class="sd-num">' + fmt(avg) + '<small> ms</small></span><span class="sd-note">Across all sites</span></div>' +
-            '<div class="sd-kpi' + (slow.length ? " sd-alert" : "") + '"><span class="sd-eyebrow">Needs attention</span><span class="sd-num">' + slow.length + '</span><span class="sd-note">' + (slow.length ? esc(slow.map(function (s) { return s.name; }).join(", ")) : "Nothing right now") + "</span></div>" +
+            '<div class="sd-attn' + (attnOpen ? " sd-open" : "") + '" id="sd-attn">' +
+              '<button type="button" class="sd-kpi' + (slow.length ? " sd-alert" : "") + '" id="sd-attn-btn" aria-expanded="' + attnOpen + '" aria-controls="sd-attn-pop">' +
+                '<span class="sd-eyebrow">Needs attention</span><span class="sd-num">' + slow.length + '</span><span class="sd-note">' + (slow.length ? esc(slow.map(function (s) { return s.name; }).join(", ")) : "Nothing right now") + "</span>" +
+                '<span class="sd-more">See why ▾</span></button>' +
+              '<div class="sd-pop" id="sd-attn-pop" role="region" aria-label="Why these sites need attention"><div class="sd-pop-in">' +
+                "<h3>" + (slow.length ? "Why these sites need attention" : "All clear") + "</h3>" +
+                (slow.length
+                  ? "<ul>" + slow.map(function (s) {
+                      return '<li><a rel="external" href="' + BASE + "/history/" + esc(s.slug) + '">' + esc(s.name) + "</a>" +
+                        '<span class="sd-why">' + esc(why(s)) + "</span>" +
+                        '<span class="sd-meta">Status: ' + esc(s.status) + " · Uptime " + esc(s[range.up]) + " · " + fmt(s[range.time] || 0) + " ms · " + esc(range.note) + "</span></li>";
+                    }).join("") + "</ul>"
+                  : '<span class="sd-why">Every site is up and responding in under 2.5 seconds.</span>') +
+              "</div></div></div>" +
           "</section>" +
           '<section class="sd-card"><div class="sd-cardhead"><div>' +
             '<span class="sd-tag sd-eyebrow">' + TRI + "Live status</span><h2>Every site, slowest first.</h2></div>" +
@@ -172,6 +206,11 @@
         "</main></div>";
 
     document.getElementById("sd-refresh").onclick = load;
+    document.getElementById("sd-attn-btn").onclick = function (e) {
+      e.stopPropagation();
+      attnOpen = !attnOpen;
+      render();
+    };
     Array.prototype.forEach.call(root.querySelectorAll("[data-range]"), function (b) {
       b.onclick = function () {
         range = RANGES.filter(function (r) { return r.id === b.getAttribute("data-range"); })[0] || RANGES[0];
@@ -198,6 +237,13 @@
     render();
     load();
     setInterval(load, 60000);
+    document.addEventListener("click", function (e) {
+      var box = document.getElementById("sd-attn");
+      if (attnOpen && box && !box.contains(e.target)) { attnOpen = false; render(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && attnOpen) { attnOpen = false; render(); }
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
