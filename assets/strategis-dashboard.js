@@ -74,7 +74,7 @@
     ".sd-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#4a4a44}",
     ".sd-legend span{display:flex;align-items:center;gap:8px}",
     ".sd-scroll{overflow-x:auto}",
-    ".sd-t{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:15px}",
+    ".sd-t{border-collapse:separate;border-spacing:0;width:100%;min-width:760px;font-size:15px}",
     ".sd-t th,.sd-t td{border-bottom:1px solid #e6e7e3;padding:16px;text-align:left;vertical-align:middle}",
     ".sd-t thead th{padding:14px 16px;font-weight:500}",
     ".sd-t tr>*:first-child{padding-left:28px}.sd-t tr>*:last-child{padding-right:28px}",
@@ -88,7 +88,6 @@
     ".sd-bar{display:flex;align-items:center;gap:12px}",
     ".sd-bar b{width:80px;font-family:'DM Mono',monospace;font-weight:500}",
     ".sd-track{flex:1;height:8px;border-radius:4px;background:#f0f1ee}.sd-fill{height:8px;border-radius:4px}",
-    ".sd-graph{display:block;width:160px;height:36px;object-fit:cover;object-position:right center;border-radius:6px}",
     ".sd-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}",
     ".sd-foot a{color:#5c5d57}",
     ".sd-attn{position:relative;display:flex}",
@@ -158,14 +157,12 @@
       var ms = s[range.time] || 0;
       var c = speed(ms);
       var pct = Math.max(2, Math.min(100, Math.round(ms / SCALE_MS * 100)));
-      var graph = RAW + "graphs/" + encodeURIComponent(s.slug) + "/" + range.graph;
       return "<tr>" +
         '<th scope="row"><a rel="external" href="' + BASE + "/history/" + esc(s.slug) + '">' + esc(s.name) + "</a></th>" +
         '<td><a class="sd-web" href="' + esc(s.url) + '" target="_blank" rel="external noopener noreferrer" aria-label="Open the ' + esc(s.name) + ' website" title="' + esc(s.url) + '">' + GLOBE + "</a></td>" +
         "<td>" + statusChip(s.status) + "</td>" +
         '<td class="sd-mono" style="text-align:right">' + esc(s[range.up]) + "</td>" +
         '<td><div class="sd-bar"><b style="color:' + c.text + '">' + fmt(ms) + ' ms</b><div class="sd-track"><div class="sd-fill" style="width:' + pct + "%;background:" + c.fill + '"></div></div></div></td>' +
-        '<td><img class="sd-graph" alt="" loading="lazy" src="' + graph + '"></td>' +
         "</tr>";
     }).join("");
 
@@ -205,7 +202,7 @@
             '<span class="sd-tag sd-eyebrow">' + TRI + "Live status</span><h2>Every site, slowest first.</h2></div>" +
             '<div class="sd-legend"><span><span class="sd-dot" style="width:12px;height:12px;background:#a8bb1c"></span>Fast · under 1 s</span><span><span class="sd-dot" style="width:12px;height:12px;background:#e0a526"></span>OK · 1 to 2.5 s</span><span><span class="sd-dot" style="width:12px;height:12px;background:#d64545"></span>Slow · over 2.5 s</span></div></div>' +
             '<div class="sd-scroll"><table class="sd-t"><thead><tr>' +
-              '<th scope="col" class="sd-eyebrow" style="width:25%">Site</th><th scope="col" class="sd-eyebrow" style="width:8%">Website</th><th scope="col" class="sd-eyebrow" style="width:11%">Status</th><th scope="col" class="sd-eyebrow" style="width:11%;text-align:right">Uptime</th><th scope="col" class="sd-eyebrow" style="width:26%">Avg response</th><th scope="col" class="sd-eyebrow" style="width:19%">Response trend</th>' +
+              '<th scope="col" class="sd-eyebrow" style="width:28%">Site</th><th scope="col" class="sd-eyebrow" style="width:9%">Website</th><th scope="col" class="sd-eyebrow" style="width:13%">Status</th><th scope="col" class="sd-eyebrow" style="width:12%;text-align:right">Uptime</th><th scope="col" class="sd-eyebrow" style="width:38%">Avg response</th>' +
             "</tr></thead><tbody>" + rows + "</tbody></table></div></section>" +
           '<div class="sd-foot sd-eyebrow"><span>Response bars are scaled to 3.5 s</span><a rel="external" href="https://github.com/' + OWNER + "/" + REPO + '">Data from Upptime</a></div>' +
         "</main></div>";
