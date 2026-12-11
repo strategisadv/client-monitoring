@@ -9,8 +9,21 @@
   var BASE = "/client-monitoring";
   var SCALE_MS = 3500;
 
+  /* Strategis favicon and tab title on every page of the status site */
+  function setFavicon() {
+    var href = BASE + "/strategis-favicon.svg";
+    Array.prototype.forEach.call(document.querySelectorAll("link[rel~='icon'], link[rel='apple-touch-icon']"), function (l) { l.parentNode.removeChild(l); });
+    var icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/svg+xml";
+    icon.href = href;
+    document.head.appendChild(icon);
+  }
+  setFavicon();
+
   var path = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
   if (path !== BASE && path !== "") return;
+  document.title = "Strategis Status";
 
   var RANGES = [
     { id: "day", label: "24h", up: "uptimeDay", time: "timeDay", graph: "response-time-day.png", note: "Last 24 hours" },
