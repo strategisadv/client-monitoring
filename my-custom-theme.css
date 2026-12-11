@@ -58,9 +58,3 @@ h1, h2, h3, h4 {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
-
-/* Lime tint for the small response graphs on the Strategis dashboard */
-#sd-root .sd-graph {
-  filter: hue-rotate(-95deg) saturate(1.4);
-  opacity: 0.9;
-}
