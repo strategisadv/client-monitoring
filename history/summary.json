@@ -12,7 +12,7 @@
     "uptimeYear": "100.00%",
     "time": 1564,
     "timeDay": 3967,
-    "timeWeek": 1706,
+    "timeWeek": 1761,
     "timeMonth": 1564,
     "timeYear": 1564,
     "dailyMinutesDown": {}
@@ -30,7 +30,7 @@
     "uptimeYear": "100.00%",
     "time": 828,
     "timeDay": 1124,
-    "timeWeek": 831,
+    "timeWeek": 800,
     "timeMonth": 828,
     "timeYear": 828,
     "dailyMinutesDown": {}
@@ -40,22 +40,22 @@
     "url": "https://myfinancialresources.org/",
     "icon": "https://icons.duckduckgo.com/ip3/myfinancialresources.org.ico",
     "slug": "my-financial-resources",
-    "status": "down",
-    "uptime": "96.18%",
-    "uptimeDay": "90.58%",
-    "uptimeWeek": "96.13%",
-    "uptimeMonth": "96.18%",
-    "uptimeYear": "96.18%",
-    "time": 2086,
-    "timeDay": 2073,
-    "timeWeek": 2024,
-    "timeMonth": 2086,
-    "timeYear": 2086,
+    "status": "up",
+    "uptime": "96.02%",
+    "uptimeDay": "89.34%",
+    "uptimeWeek": "95.95%",
+    "uptimeMonth": "96.02%",
+    "uptimeYear": "96.02%",
+    "time": 2134,
+    "timeDay": 2296,
+    "timeWeek": 2162,
+    "timeMonth": 2134,
+    "timeYear": 2134,
     "dailyMinutesDown": {
       "2026-12-12": 178,
       "2026-12-16": 45,
       "2026-12-17": 31,
-      "2026-12-18": 135
+      "2026-12-18": 153
     }
   },
   {
@@ -71,7 +71,7 @@
     "uptimeYear": "100.00%",
     "time": 912,
     "timeDay": 1011,
-    "timeWeek": 828,
+    "timeWeek": 892,
     "timeMonth": 912,
     "timeYear": 912,
     "dailyMinutesDown": {}
@@ -89,7 +89,7 @@
     "uptimeYear": "100.00%",
     "time": 723,
     "timeDay": 777,
-    "timeWeek": 670,
+    "timeWeek": 712,
     "timeMonth": 723,
     "timeYear": 723,
     "dailyMinutesDown": {}
@@ -107,7 +107,7 @@
     "uptimeYear": "99.62%",
     "time": 2903,
     "timeDay": 3055,
-    "timeWeek": 2896,
+    "timeWeek": 2932,
     "timeMonth": 2903,
     "timeYear": 2903,
     "dailyMinutesDown": {
@@ -127,7 +127,7 @@
     "uptimeYear": "99.52%",
     "time": 345,
     "timeDay": 475,
-    "timeWeek": 337,
+    "timeWeek": 384,
     "timeMonth": 345,
     "timeYear": 345,
     "dailyMinutesDown": {
@@ -147,7 +147,7 @@
     "uptimeYear": "100.00%",
     "time": 405,
     "timeDay": 504,
-    "timeWeek": 380,
+    "timeWeek": 400,
     "timeMonth": 405,
     "timeYear": 405,
     "dailyMinutesDown": {}
@@ -157,22 +157,22 @@
     "url": "https://mechanics.bank/",
     "icon": "https://icons.duckduckgo.com/ip3/mechanics.bank.ico",
     "slug": "mechanics-cooperative-bank",
-    "status": "down",
-    "uptime": "96.52%",
-    "uptimeDay": "91.93%",
-    "uptimeWeek": "96.51%",
-    "uptimeMonth": "96.52%",
-    "uptimeYear": "96.52%",
-    "time": 1037,
-    "timeDay": 948,
-    "timeWeek": 1008,
-    "timeMonth": 1037,
-    "timeYear": 1037,
+    "status": "up",
+    "uptime": "96.34%",
+    "uptimeDay": "90.67%",
+    "uptimeWeek": "96.33%",
+    "uptimeMonth": "96.34%",
+    "uptimeYear": "96.34%",
+    "time": 1040,
+    "timeDay": 975,
+    "timeWeek": 1041,
+    "timeMonth": 1040,
+    "timeYear": 1040,
     "dailyMinutesDown": {
       "2026-12-12": 168,
       "2026-12-16": 40,
       "2026-12-17": 27,
-      "2026-12-18": 116
+      "2026-12-18": 134
     }
   },
   {
@@ -188,7 +188,7 @@
     "uptimeYear": "100.00%",
     "time": 671,
     "timeDay": 859,
-    "timeWeek": 639,
+    "timeWeek": 674,
     "timeMonth": 671,
     "timeYear": 671,
     "dailyMinutesDown": {}
@@ -206,7 +206,7 @@
     "uptimeYear": "100.00%",
     "time": 284,
     "timeDay": 439,
-    "timeWeek": 275,
+    "timeWeek": 332,
     "timeMonth": 284,
     "timeYear": 284,
     "dailyMinutesDown": {}
@@ -224,7 +224,7 @@
     "uptimeYear": "100.00%",
     "time": 324,
     "timeDay": 319,
-    "timeWeek": 343,
+    "timeWeek": 400,
     "timeMonth": 324,
     "timeYear": 324,
     "dailyMinutesDown": {}
@@ -242,7 +242,7 @@
     "uptimeYear": "100.00%",
     "time": 149,
     "timeDay": 140,
-    "timeWeek": 144,
+    "timeWeek": 153,
     "timeMonth": 149,
     "timeYear": 149,
     "dailyMinutesDown": {}
@@ -260,7 +260,7 @@
     "uptimeYear": "100.00%",
     "time": 285,
     "timeDay": 349,
-    "timeWeek": 282,
+    "timeWeek": 303,
     "timeMonth": 285,
     "timeYear": 285,
     "dailyMinutesDown": {}
