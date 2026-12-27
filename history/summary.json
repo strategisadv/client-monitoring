@@ -40,10 +40,10 @@
     "url": "https://myfinancialresources.org/",
     "icon": "https://icons.duckduckgo.com/ip3/myfinancialresources.org.ico",
     "slug": "my-financial-resources",
-    "status": "up",
+    "status": "down",
     "uptime": "95.60%",
-    "uptimeDay": "96.22%",
-    "uptimeWeek": "94.97%",
+    "uptimeDay": "95.87%",
+    "uptimeWeek": "94.92%",
     "uptimeMonth": "95.60%",
     "uptimeYear": "95.60%",
     "time": 2069,
@@ -62,7 +62,8 @@
       "2026-12-22": 63,
       "2026-12-23": 89,
       "2026-12-25": 36,
-      "2026-12-26": 55
+      "2026-12-26": 55,
+      "2026-12-27": 5
     }
   },
   {
@@ -129,11 +130,11 @@
     "icon": "https://icons.duckduckgo.com/ip3/www.americanspirit.org.ico",
     "slug": "american-spirit",
     "status": "up",
-    "uptime": "99.77%",
+    "uptime": "99.78%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.77%",
-    "uptimeYear": "99.77%",
+    "uptimeMonth": "99.78%",
+    "uptimeYear": "99.78%",
     "time": 335,
     "timeDay": 216,
     "timeWeek": 299,
@@ -166,12 +167,12 @@
     "url": "https://mechanics.bank/",
     "icon": "https://icons.duckduckgo.com/ip3/mechanics.bank.ico",
     "slug": "mechanics-cooperative-bank",
-    "status": "up",
-    "uptime": "96.08%",
-    "uptimeDay": "96.89%",
+    "status": "down",
+    "uptime": "96.10%",
+    "uptimeDay": "96.88%",
     "uptimeWeek": "95.60%",
-    "uptimeMonth": "96.08%",
-    "uptimeYear": "96.08%",
+    "uptimeMonth": "96.10%",
+    "uptimeYear": "96.10%",
     "time": 1024,
     "timeDay": 867,
     "timeWeek": 1006,
@@ -188,7 +189,8 @@
       "2026-12-22": 58,
       "2026-12-23": 79,
       "2026-12-25": 31,
-      "2026-12-26": 45
+      "2026-12-26": 45,
+      "2026-12-27": 0
     }
   },
   {
