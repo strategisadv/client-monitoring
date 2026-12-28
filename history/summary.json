@@ -40,17 +40,17 @@
     "url": "https://myfinancialresources.org/",
     "icon": "https://icons.duckduckgo.com/ip3/myfinancialresources.org.ico",
     "slug": "my-financial-resources",
-    "status": "down",
-    "uptime": "95.27%",
-    "uptimeDay": "92.39%",
-    "uptimeWeek": "95.31%",
-    "uptimeMonth": "95.27%",
-    "uptimeYear": "95.27%",
-    "time": 2060,
-    "timeDay": 2126,
-    "timeWeek": 2036,
-    "timeMonth": 2060,
-    "timeYear": 2060,
+    "status": "up",
+    "uptime": "95.12%",
+    "uptimeDay": "89.80%",
+    "uptimeWeek": "94.94%",
+    "uptimeMonth": "95.12%",
+    "uptimeYear": "95.12%",
+    "time": 2066,
+    "timeDay": 2179,
+    "timeWeek": 2053,
+    "timeMonth": 2066,
+    "timeYear": 2066,
     "dailyMinutesDown": {
       "2026-12-12": 178,
       "2026-12-16": 45,
@@ -64,7 +64,7 @@
       "2026-12-25": 36,
       "2026-12-26": 55,
       "2026-12-27": 141,
-      "2026-12-28": 5
+      "2026-12-28": 42
     }
   },
   {
@@ -108,9 +108,9 @@
     "url": "https://www.luso-american.com/",
     "icon": "https://icons.duckduckgo.com/ip3/www.luso-american.com.ico",
     "slug": "luso-american",
-    "status": "up",
+    "status": "down",
     "uptime": "98.83%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.99%",
     "uptimeWeek": "98.46%",
     "uptimeMonth": "98.83%",
     "uptimeYear": "98.83%",
@@ -122,7 +122,8 @@
     "dailyMinutesDown": {
       "2026-12-17": 39,
       "2026-12-19": 81,
-      "2026-12-23": 156
+      "2026-12-23": 156,
+      "2026-12-28": 0
     }
   },
   {
@@ -168,17 +169,17 @@
     "url": "https://mechanics.bank/",
     "icon": "https://icons.duckduckgo.com/ip3/mechanics.bank.ico",
     "slug": "mechanics-cooperative-bank",
-    "status": "down",
-    "uptime": "95.88%",
-    "uptimeDay": "94.67%",
-    "uptimeWeek": "96.07%",
-    "uptimeMonth": "95.88%",
-    "uptimeYear": "95.88%",
-    "time": 1024,
-    "timeDay": 1112,
-    "timeWeek": 986,
-    "timeMonth": 1024,
-    "timeYear": 1024,
+    "status": "up",
+    "uptime": "95.73%",
+    "uptimeDay": "92.06%",
+    "uptimeWeek": "95.69%",
+    "uptimeMonth": "95.73%",
+    "uptimeYear": "95.73%",
+    "time": 1025,
+    "timeDay": 1105,
+    "timeWeek": 991,
+    "timeMonth": 1025,
+    "timeYear": 1025,
     "dailyMinutesDown": {
       "2026-12-12": 168,
       "2026-12-16": 40,
@@ -192,7 +193,7 @@
       "2026-12-25": 31,
       "2026-12-26": 45,
       "2026-12-27": 108,
-      "2026-12-28": 0
+      "2026-12-28": 38
     }
   },
   {
